@@ -1,0 +1,44 @@
+# buy_the_sauce strategy configuration
+# All values here are defaults; override via this file or environment variables.
+
+# --- Universe ---
+watchlist_path: src/buy_the_sauce/config/watchlist.csv
+cik_map_path: src/buy_the_sauce/config/cik_map.csv
+
+# --- Trend gate ---
+sma_period: 200
+
+# --- Dip trigger ---
+dip_lookback_days: 20
+dip_atr_multiplier: 2.0
+atr_period: 14
+
+# --- Confirmation ---
+rsi_period: 14
+rsi_threshold: 40.0
+
+# --- Cooldown (trading days) ---
+cooldown_trading_days: 10
+
+# --- Exit / bracket order ---
+stop_atr_multiplier: 2.0   # stop-loss = entry - N * ATR
+take_profit_r: 2.0          # take-profit = entry + R * stop_distance  (2R)
+time_stop_days: 25          # exit if open after N trading days
+
+# --- Risk / sizing ---
+risk_per_trade_pct: 1.0    # % of account equity risked per trade
+max_positions: 10
+account_equity: 100000.0   # updated at runtime from broker; used as fallback
+
+# --- IBKR connection ---
+ibkr_host: "127.0.0.1"
+ibkr_port: 4002            # 4002 = paper trading gateway / TWS
+ibkr_client_id: 1
+
+# --- Safety ---
+kill_switch: false          # set to true to halt all order placement
+dry_run_default: true       # default to dry-run; pass --execute to override
+
+# --- Fundamentals gate ---
+fundamentals_enabled: true
+min_quality_score: 0.6     # minimum composite score (0–1) to pass filter
